@@ -1,0 +1,434 @@
+:root{
+  --bg: #f4f6f8;
+  --panel: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --accent: #0A6C74;
+  --radius: 14px;
+  --shadow: 0 10px 24px rgba(0,0,0,0.08);
+}
+
+*{ box-sizing: border-box; }
+
+body{
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+img{ max-width: 100%; height: auto; display: block; }
+
+a{ color: inherit; }
+
+/* Page wrapper spacing */
+.page{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 18px;
+}
+
+/* Sticky header - nav bar stays at the top when scrolling , all pages */
+.site-header{
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+/* header uses flexbox to align nav horizontal & to the right */ 
+.header-inner{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* pushes to the right - req */
+}
+
+
+/* desktop: links display horizontally using Flexbox */
+.site-nav ul{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.site-nav a{
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 999px;
+  display: inline-block;
+  color: var(--text);
+  transition: background 0.2s, color 0.2s;
+}
+
+.site-nav a:hover{
+  background: rgba(10,108,116,0.10);
+}
+
+.site-nav a.active{
+  background: var(--accent);
+  color: #fff;
+}
+
+@media (max-width: 640px){
+  .header-inner{
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* direction: links stack vertically on mobile*/
+  .site-nav ul{
+    width: 100%;
+    flex-direction: column; 
+    align-items: stretch;
+  }
+  .site-nav a{
+    width: 100%;
+    border-radius: 12px;
+  }
+}
+
+/* Cards & Footer */
+.card{
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  margin: 16px auto;
+  max-width: 1400px;
+}
+
+
+.muted{ color: var(--muted); }
+
+.site-footer{
+  text-align: center;
+  padding: 18px 10px;
+  color: var(--muted);
+}
+
+/* hero section: */
+.hero{
+  position: relative;
+  max-height: 420px;
+  overflow: hidden;
+}
+
+.hero-img{
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+}
+
+.hero-content{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  padding: 20px;
+  background: rgba(0,0,0,0.35);
+}
+
+.hero-content h1{
+  margin: 0 0 10px 0;
+  font-size: 2rem;
+}
+
+.hero-content p{
+  margin: 0;
+  max-width: 900px;
+}
+
+@media (max-width: 640px){
+  .hero, .hero-img{
+    max-height: 300px;
+    height: 300px;
+  }
+  .hero-content h1{
+    font-size: 1.5rem;
+  }
+}
+
+/* layour structure ,  below hero is 2 column css grid, left = booking, right = weather,
+weather drops below booking on mobile */
+.main-grid{
+  width: fit-content; 
+  margin: 2rem auto; /* gave good spacing under hero image */
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 26px;
+  align-items: start;
+}
+
+/* was having issues with fill on home page found this solution*/ 
+.main-grid .card{
+  margin: 0;      /* stops centering inside the grid column */
+  max-width: none; /* allows it to fill its grid column */
+}
+
+@media (max-width: 800px){
+  .main-grid{
+    grid-template-columns: 1fr; /* aside drops below */
+  }
+}
+
+/* Forms for booking + contact */
+/* spacing */
+form{ margin-top: 12px; }
+
+/* each row uses 2col grid */
+.form-row{
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.form-row-inline{
+  grid-template-columns: auto 1fr;
+}
+
+label{ font-weight: 700; }
+
+input, select, textarea{
+  width: 100%;
+  max-width: 420px;
+  padding: 10px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+}
+
+textarea{
+  max-width: 600px;
+  resize: vertical;
+}
+
+.fieldset{
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 14px 0;
+}
+
+.fieldset legend{
+  font-weight: 800;
+  padding: 0 6px;
+}
+
+/* Student discount checkbox button */
+input[type="checkbox"]{
+  transform: scale(1.4);   /* increase size */
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+/* Radio button space for pay online/pay on arrival */
+input[type="radio"]{
+  width: auto;
+  max-width: none;
+  padding: 10;        /* prevents weird spacing */
+  transform: scale(1.4); /* made sizing even with checkbox(discount) */
+}
+
+.radio{
+  display: flex;            /* radio + text side by side */
+  align-items: center;      /* aligns text and button */
+  gap: 10px;                /* gap between button and text */
+  width: 100%;              /* forces each label onto its own line */
+  margin: 9px 0;            /* space between the two buttons*/
+}
+
+.total{
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 10px 0 0 0;
+}
+
+.form-buttons{
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+button{
+  border: none;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-weight: 800;
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+}
+
+button[type="reset"]{
+  background: #374151;
+}
+
+.form-message{
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(10,108,116,0.08);
+}
+
+.form-message.error{
+  background: rgba(220,38,38,0.10);
+  border-color: rgba(220,38,38,0.35);
+}
+
+.error{
+  color: #dc2626;
+  font-size: 0.85rem;
+  margin-top: 6px;
+  display: block;
+}
+
+/* Inputs invalid highlight (JS also adds red border) */
+.input-error{
+  border: 2px solid #dc2626 !important;
+}
+
+/* Weather */
+.weather-box{
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(0,0,0,0.02);
+}
+
+/* Media page videos + gallery */
+.video-grid{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 900px){
+  .video-grid{
+    grid-template-columns: 1fr 1fr; /* desktop: 2 columns */
+  }
+}
+
+.video-wrap{
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+}
+
+.video-wrap iframe{
+  width: 100%;
+  height: 360px;
+  border: 0;
+  display: block;
+}
+
+.gallery-grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* mobile: 2 columns */
+  gap: 12px;
+}
+
+@media (min-width: 900px){
+  .gallery-grid{
+    grid-template-columns: repeat(3, 1fr); /* desktop: 3 columns */
+  }
+}
+
+.gallery-item{
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.gallery-item img{
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.gallery-item:hover img{
+  transform: scale(1.05);
+}
+
+.gallery-item figcaption{
+  padding: 10px;
+  font-weight: 700;
+  background: var(--panel);
+}
+
+/* About Page: story + team members */
+.story-wrap{
+  display: block;
+}
+
+.story-img{
+  float: left;           /* text wraps around image */
+  width: 260px;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin: 0 14px 10px 0;
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 700px){
+  .story-img{
+    float: none;
+    width: 100%;
+    height: 220px;
+    margin: 0 0 12px 0;
+  }
+}
+
+.team-grid{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+@media (min-width: 900px){
+  .team-grid{
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.team-member{
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.team-member img{
+  width: 100%;
+  height: 290px; /* adjust team members photos */ 
+  object-fit: cover;
+  background: #ddd;
+}
+
+.team-member figcaption{
+  padding: 12px;
+}

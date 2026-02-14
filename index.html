@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rocky Mountain Explorer | Home & Booking</title>
+
+  <!-- Global stylesheet linked to ALL pages -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Sticky Header - all pages -->
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a class="active" href="index.html">Home</a></li>
+          <li><a href="media.html">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero : A full-width background image of the mountains with a centered headline -->
+    <section class="hero" aria-label="Hero">
+      <img
+        class="hero-img"
+        src="images/banff.jpg"
+        alt="Mountain landscape in Banff National Park"
+        title="Photo by Jack Huang from Unsplash"
+      />
+      <div class="hero-content">
+        <h1>Discover Alberta's Rocky Mountains</h1>
+        <p>
+          Reliable shuttle service connecting urban centres with some of Canada’s most
+            celebrated national parks.
+        </p>
+      </div>
+    </section>
+
+    <!-- Below hero: 2-column layout (booking left, weather aside right) -->
+    <section class="main-grid" aria-label="Booking and Weather">
+      
+      <!-- Booking: distinct section with a border or shadow  -->
+      <section class="card" id="booking">
+        <h2>Plan Your Trip</h2>
+        <p class="muted">Secure your seat today. With flexible options to pay online or upon arrival.</p>
+
+        <form id="bookingForm" novalidate>
+          <!-- Purchaser Name -->
+          <div class="form-row">
+            <label for="purchaserName">Purchaser Name</label>
+            <input type="text" id="purchaserName" name="purchaserName" placeholder="Jane Doe" required />
+          </div>
+
+          <!-- Purchaser Email -->
+          <div class="form-row">
+            <label for="purchaserEmail">Purchaser Email</label>
+            <input type="email" id="purchaserEmail" name="purchaserEmail" placeholder="jane@example.com" required />
+          </div>
+
+          <!-- Destination/Route : Dropdown <select> options -->
+          <div class="form-row">
+            <label for="route">Destination / Route</label>
+            <select id="route" name="route" required>
+              <option value="" selected disabled>Select a route...</option>
+              <option value="50">Calgary to Banff ($50)</option>
+              <option value="90">Edmonton to Jasper ($90)</option>
+              <option value="70">Calgary to Lake Louise ($70)</option>
+            </select>
+          </div>
+
+          <!-- Number of Travelers min 1 max 10 -->
+          <div class="form-row">
+            <label for="travelers">Number of Travelers</label>
+            <input type="number" id="travelers" name="travelers" min="1" max="10" value="1" required />
+          </div>
+
+          <!-- Student Discount checkbox -->
+          <div class="form-row form-row-inline">
+            <input type="checkbox" id="studentDiscount" name="studentDiscount" />
+            <label for="studentDiscount">Student Discount (15% off)</label>
+          </div>
+
+          <!-- Payment Method radio buttons name="payment" options pay online or on arrival -->
+          <fieldset class="fieldset">
+            <legend>Payment Method</legend>
+
+            <label class="radio">
+              <input type="radio" name="payment" value="online" required />
+              Pay Online
+            </label>
+
+            <label class="radio">
+              <input type="radio" name="payment" value="arrival" />
+              Pay on Arrival
+            </label>
+          </fieldset>
+
+          <!-- Real-Time total -->
+          <p class="total">
+            Estimated Total: <span id="estimatedTotal">$0.00</span>
+          </p>
+
+          <!-- Action button: book trip, reset button clears inputs and msgs -->
+          <div class="form-buttons">
+            <button type="submit" id="bookTripBtn">Book Trip</button>
+            <button type="reset" id="resetBtn">Reset</button>
+          </div>
+
+          <!-- Success / Error messages -->
+          <div id="formMessage" class="form-message" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- Weather - must be in <aside> use javascript fetch() -->
+      <aside class="card" id="weather">
+        <h2>Current Temperature & Weather Condition</h2>
+
+        <div class="weather-box" id="weatherBox">
+          <p class="muted">Loading weather…</p>
+        </div>
+      </aside>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Rocky Mountain Explorer</p>
+  </footer>
+
+  <!-- Global script - all pages -->
+  <script src="js/script.js"></script>
+</body>
+</html>

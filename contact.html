@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rocky Mountain Explorer | Contact</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="media.html">Gallery</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a class="active" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <section class="card">
+    <h1>Get in Touch</h1>
+    <p class="muted">
+      Have a question about schedules, luggage policies, or private charters?
+      Fill out the form below, and our team will get back to you within 24 hours.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Contact Form</h2>
+
+    <form id="contactForm" novalidate>
+      <div class="form-row">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" name="fullName" required />
+        <small class="error" id="nameError"></small>
+      </div>
+
+      <div class="form-row">
+        <label for="emailAddress">Email Address</label>
+        <input type="email" id="emailAddress" name="emailAddress" required />
+        <small class="error" id="emailError"></small>
+      </div>
+
+      <div class="form-row">
+        <label for="phoneNumber">Phone Number</label>
+        <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="7805551234" required />
+        <small class="error" id="phoneError"></small>
+      </div>
+
+      <div class="form-row">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+        <small class="error" id="messageError"></small>
+      </div>
+
+      <div class="form-buttons">
+        <button type="submit">Send Message</button>
+        <button type="reset">Reset</button>
+      </div>
+
+      <div id="contactSuccess" class="form-message" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <aside class="card">
+    <h2>Contact Details</h2>
+    <ul>
+      <li><strong>Address:</strong> 101 Mountain View Drive, Calgary, AB, T2P 1A1</li>
+      <li><strong>Phone:</strong> +1 (587) 315-0315</li>
+      <li><strong>Email:</strong> hello@rockymountainexplorer.ca</li>
+      <li><strong>Office Hours:</strong> Mon–Fri, 9:00 AM – 5:00 PM</li>
+    </ul>
+  </aside>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Rocky Mountain Explorer</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
